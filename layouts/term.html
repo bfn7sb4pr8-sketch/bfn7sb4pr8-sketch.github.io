@@ -1,0 +1,7 @@
+{{ define "main" }}
+<p class="muted">{{ T .Data.Singular }}</p>
+<h1>{{ .Title }}</h1>
+{{ $paginator := .Paginate .Pages }}
+{{ partial "post-list.html" $paginator.Pages }}
+{{ partial "pagination.html" $paginator }}
+{{ end }}
