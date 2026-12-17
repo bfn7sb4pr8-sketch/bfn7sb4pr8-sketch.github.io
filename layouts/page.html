@@ -1,0 +1,33 @@
+{{ define "main" }}
+<article class="post">
+  <header class="post-header">
+    <h1>{{ .Title }}</h1>
+    <div class="post-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      {{ with .GetTerms "categories" }}
+        <span class="sep">·</span>
+        {{ range $i, $c := . }}{{ if $i }}, {{ end }}<a href="{{ $c.RelPermalink }}">{{ $c.LinkTitle }}</a>{{ end }}
+      {{ end }}
+      {{ if .Draft }}<span class="badge">draft</span>{{ end }}
+    </div>
+  </header>
+
+  <div class="content">
+    {{ .Content }}
+  </div>
+
+  {{ with .GetTerms "tags" }}
+  <footer class="post-tags">
+    {{ range . }}<a class="tag" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}
+  </footer>
+  {{ end }}
+</article>
+
+{{ if eq .Section "posts" }}
+<nav class="post-nav">
+  {{/* 이 사이트 정렬(날짜 내림차순)에서 PrevInSection 은 더 오래된 글, NextInSection 은 더 최근 글이다. */}}
+  {{ with .PrevInSection }}<a class="prev" href="{{ .RelPermalink }}">← {{ T "prev_post" }}<br><span>{{ .Title }}</span></a>{{ else }}<span></span>{{ end }}
+  {{ with .NextInSection }}<a class="next" href="{{ .RelPermalink }}">{{ T "next_post" }} →<br><span>{{ .Title }}</span></a>{{ end }}
+</nav>
+{{ end }}
+{{ end }}

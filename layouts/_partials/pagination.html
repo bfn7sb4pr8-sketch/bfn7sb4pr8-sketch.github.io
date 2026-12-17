@@ -1,0 +1,8 @@
+{{/* 인자: paginator */}}
+{{ if gt .TotalPages 1 }}
+<nav class="pagination">
+  {{ with .Prev }}<a href="{{ .URL }}">←</a>{{ end }}
+  <span>{{ .PageNumber }} / {{ .TotalPages }}</span>
+  {{ with .Next }}<a href="{{ .URL }}">→</a>{{ end }}
+</nav>
+{{ end }}

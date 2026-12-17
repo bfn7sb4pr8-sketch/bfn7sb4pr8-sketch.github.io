@@ -1,0 +1,11 @@
+{{/* 인자: taxonomy 이름 ("categories" 또는 "tags") */}}
+{{ $terms := index site.Taxonomies . }}
+{{ with $terms }}
+<ul class="term-list">
+  {{ range .Alphabetical }}
+  <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a> <span class="count">{{ .Count }}</span></li>
+  {{ end }}
+</ul>
+{{ else }}
+<p class="muted">{{ T "no_posts" }}</p>
+{{ end }}

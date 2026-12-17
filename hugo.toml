@@ -1,0 +1,52 @@
+baseURL = "https://bfn7sb4pr8-sketch.github.io/"
+
+# 기본 언어. 영어를 추가하려면 아래 [languages.en] 블록의 주석을 해제한다.
+defaultContentLanguage = "ko"
+defaultContentLanguageInSubdir = false
+
+hasCJKLanguage = true
+timeZone = "Asia/Seoul"
+enableRobotsTXT = true
+summaryLength = 60
+# 카테고리/태그 이름을 입력한 그대로 표시한다 (python → Python 자동 변환 방지).
+capitalizeListTitles = false
+
+[languages]
+  [languages.ko]
+    label = "한국어"
+    locale = "ko-KR"
+    title = "공학 노트"
+    weight = 1
+    [languages.ko.params]
+      description = "공학 지식을 정리하는 블로그"
+
+  # [languages.en]
+  #   label = "English"
+  #   locale = "en-US"
+  #   title = "Engineering Notes"
+  #   weight = 2
+  #   contentDir = "content.en"
+  #   [languages.en.params]
+  #     description = "A blog of engineering notes"
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
+[pagination]
+  pagerSize = 20
+
+[markup]
+  [markup.goldmark]
+    # 수식 구간($...$, $$...$$, \(...\), \[...\])은 마크다운 처리 없이 그대로 출력되고,
+    # 브라우저에서 KaTeX auto-render가 렌더링한다.
+    [markup.goldmark.extensions.passthrough]
+      enable = true
+      [markup.goldmark.extensions.passthrough.delimiters]
+        block = [['\[', '\]'], ['$$', '$$']]
+        inline = [['\(', '\)'], ['$', '$']]
+  [markup.highlight]
+    # 색상은 assets/css/main.css 하단의 Chroma 클래스 스타일(github-dark)로 지정한다.
+    noClasses = false
+    lineNos = false
+    tabWidth = 4

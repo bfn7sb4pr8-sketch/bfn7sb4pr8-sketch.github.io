@@ -1,0 +1,16 @@
+{{/* 인자: 페이지 컬렉션 */}}
+{{ with . }}
+<ul class="post-list">
+  {{ range . }}
+  <li>
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{ with .GetTerms "categories" }}
+      <span class="post-cats">{{ range $i, $c := . }}{{ if $i }}, {{ end }}{{ $c.LinkTitle }}{{ end }}</span>
+    {{ end }}
+  </li>
+  {{ end }}
+</ul>
+{{ else }}
+<p class="muted">{{ T "no_posts" }}</p>
+{{ end }}
