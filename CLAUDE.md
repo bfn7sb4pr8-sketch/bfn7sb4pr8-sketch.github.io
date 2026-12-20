@@ -27,13 +27,13 @@
 | └ 공학물리 I (Engineering Physics I) | `engineering-physics/engineering-physics-1/` |
 | └ 공학물리 II (Engineering Physics II) | `engineering-physics/engineering-physics-2/` |
 | 정역학 (Statics) | `statics/` |
-| 4대역학 (Four Major Mechanics) | `mechanics/` |
+| 4대역학 | `mechanics/` |
 | └ 열역학 (Thermodynamics) | `mechanics/thermodynamics/` |
-| └ 유체역학 (Fluid Mechanics) | `mechanics/fluid-mechanics/` |
-| └ 고체역학 (Solid Mechanics) | `mechanics/solid-mechanics/` |
+| └ 유체역학 (Mechanics of Fluids) | `mechanics/mechanics-of-fluids/` |
+| └ 재료역학 (Mechanics of Materials) | `mechanics/mechanics-of-materials/` |
 | └ 동역학 (Dynamics) | `mechanics/dynamics/` |
 
-- 과목 이름은 `한글 이름 (English Name)` 형식으로 쓰고, 순번은 로마 숫자(I, II)로 쓴다.
+- 과목 이름은 `한글 이름 (English Name)` 형식으로 쓰고(묶음 분류인 4대역학은 영문명 없이), 순번은 로마 숫자(I, II)로 쓴다.
 - 각 과목 폴더의 `_index.md` 가 과목 이름(`title`), 헤더·경로 표시용 짧은 이름(`linkTitle`), 소개(`description`), 순서(`weight`)를 정한다.
 - 최상위 과목을 추가·삭제하면 `hugo.toml` 의 `params.mainSections` 도 함께 고친다. 하위 과목은 폴더와 `_index.md` 만 만들면 된다.
 
