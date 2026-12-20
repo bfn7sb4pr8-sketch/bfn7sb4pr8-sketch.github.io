@@ -5,16 +5,18 @@
 </section>
 
 <section>
-  <h2>{{ T "recent_posts" }}</h2>
-  {{ $posts := where site.RegularPages "Section" "posts" }}
-  {{ partial "post-list.html" (first 10 $posts) }}
-  {{ with site.GetPage "/posts" }}
-    <p class="more"><a href="{{ .RelPermalink }}">{{ T "all_posts" }} →</a></p>
-  {{ end }}
+  <h2>{{ T "subjects" }}</h2>
+  {{ $top := slice }}
+  {{ range site.Params.mainSections }}{{ with site.GetPage . }}{{ $top = $top | append . }}{{ end }}{{ end }}
+  {{ partial "subject-tree.html" $top }}
 </section>
 
 <section>
-  <h2>{{ T "categories" }}</h2>
-  {{ partial "term-list.html" "categories" }}
+  <h2>{{ T "recent_posts" }}</h2>
+  {{ $posts := where site.RegularPages "Section" "in" site.Params.mainSections }}
+  {{ partial "post-list.html" (first 10 $posts) }}
+  {{ with site.GetPage "/archive" }}
+    <p class="more"><a href="{{ .RelPermalink }}">{{ T "all_posts" }} →</a></p>
+  {{ end }}
 </section>
 {{ end }}

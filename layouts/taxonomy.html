@@ -1,4 +1,12 @@
 {{ define "main" }}
 <h1>{{ T .Data.Plural }}</h1>
-{{ partial "term-list.html" .Data.Plural }}
+{{ with .Pages }}
+<ul class="term-list">
+  {{ range .ByTitle }}
+  <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a> <span class="count">{{ len .Pages }}</span></li>
+  {{ end }}
+</ul>
+{{ else }}
+<p class="muted">{{ T "no_posts" }}</p>
+{{ end }}
 {{ end }}

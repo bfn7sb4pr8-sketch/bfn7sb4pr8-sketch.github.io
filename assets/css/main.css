@@ -194,6 +194,39 @@ pre {
 
 .more { margin-top: 12px; }
 
+/* 과목 트리 (홈, 상위 과목 페이지) */
+.subject-tree { list-style: none; padding: 0; margin: 0 0 8px; }
+.subject-tree > li {
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.subject-tree > li > a { font-weight: 600; color: var(--text); }
+.subject-tree > li > a:hover { color: var(--accent); }
+.subject-tree ul {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font-size: 0.92rem;
+}
+.subject-tree .count {
+  margin-left: 4px;
+  color: var(--text-muted);
+  font-size: 0.82em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 상위 과목 경로 */
+.breadcrumb { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 6px; }
+.breadcrumb a { color: var(--text-muted); }
+.breadcrumb a:hover { color: var(--accent); }
+.breadcrumb .sep { margin: 0 6px; }
+
 .pagination {
   display: flex;
   justify-content: center;

@@ -6,7 +6,7 @@ Hugo 로 만든 공학 지식 블로그이다. 글을 마크다운으로 쓰고 
 - 외부 테마 없이 `layouts/` 의 최소 테마를 사용한다.
 - 수식: KaTeX (`$...$` 인라인, `$$...$$` 블록)
 - 코드: Hugo 내장 syntax highlight (Chroma, github-dark)
-- 분류: `categories`, `tags`
+- 분류: 과목 폴더(공학수학 I·II, 공학물리 I·II, 정역학, 4대역학) + `tags`
 
 ## 준비
 
@@ -37,27 +37,28 @@ hugo --minify
 
 ## 새 글 작성
 
+글은 과목 폴더 안에 만든다. 폴더 목록은 [CLAUDE.md](CLAUDE.md) 의 "과목 분류" 표에 있다.
+
 ```bash
-hugo new posts/my-new-post.md
+hugo new mechanics/thermodynamics/first-law.md
 ```
 
-- 파일명은 영문 소문자와 하이픈만 쓴다(`rc-circuit-step-response.md`).
-- 생성된 파일의 front matter 에서 `title` 을 한국어 제목으로 바꾸고 `categories`, `tags` 를 채운다.
+- 파일명은 영문 소문자와 하이픈만 쓴다(`first-law.md`).
+- 생성된 파일의 front matter 에서 `title` 을 한국어 제목으로 바꾸고 `tags` 를 채운다. 과목은 폴더 위치로 정해진다.
 - 다 쓰면 `draft: false` 로 바꾼다. `draft: true` 인 글은 배포되지 않는다.
 
 ```yaml
 ---
-title: "RC 회로의 계단 응답"
+title: "열역학 제1법칙"
 date: 2026-12-11T10:00:00+09:00
-categories: ["전자공학"]
-tags: ["회로", "미분방정식"]
+tags: ["에너지 보존", "닫힌계"]
 draft: false
 ---
 
-본문은 '~이다/~다' 체로 쓴다. 인라인 수식은 $\tau = RC$ 처럼 쓴다.
+본문은 '~이다/~다' 체로 쓴다. 인라인 수식은 $\Delta U = Q - W$ 처럼 쓴다.
 
 $$
-v_C(t) = V_s \left(1 - e^{-t/\tau}\right)
+dU = \delta Q - \delta W
 $$
 ```
 
@@ -71,8 +72,8 @@ $$
 2. 글을 커밋하고 `main` 에 push 한다.
 
    ```bash
-   git add content/posts/my-new-post.md
-   git commit -m "Add post: my new post"
+   git add content/mechanics/thermodynamics/first-law.md
+   git commit -m "Add post: first law of thermodynamics"
    git push origin main
    ```
 
@@ -87,7 +88,7 @@ Hugo 버전을 올리려면 워크플로의 `HUGO_VERSION` 값을 바꾼다.
 ├── .github/workflows/hugo.yml   # 빌드·배포 워크플로
 ├── archetypes/default.md        # 새 글 템플릿
 ├── assets/css/main.css          # 스타일시트 (단일 파일)
-├── content/posts/               # 글
+├── content/                     # 과목 폴더별 글 (engineering-math/, mechanics/ ...)
 ├── i18n/                        # UI 문구 (ko, en)
 ├── layouts/                     # 최소 테마 템플릿
 ├── hugo.toml                    # 사이트 설정

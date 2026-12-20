@@ -1,0 +1,16 @@
+{{/* 인자: 섹션 페이지 컬렉션. 각 과목과 하위 과목을 글 수와 함께 보여 준다. */}}
+<ul class="subject-tree">
+  {{ range . }}
+  <li>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    <span class="count">{{ len .RegularPagesRecursive }}</span>
+    {{ with .Sections }}
+    <ul>
+      {{ range . }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="count">{{ len .RegularPagesRecursive }}</span></li>
+      {{ end }}
+    </ul>
+    {{ end }}
+  </li>
+  {{ end }}
+</ul>
