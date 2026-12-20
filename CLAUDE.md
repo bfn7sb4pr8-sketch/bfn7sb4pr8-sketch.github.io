@@ -5,33 +5,57 @@
 
 ## 디렉터리 구조
 
-- `content/posts/` — 블로그 글 (마크다운)
+- `content/<과목 폴더>/` — 블로그 글 (마크다운). 과목 분류는 폴더 구조로 한다(아래 표).
+- `content/archive.md` — 전체 글 목록 페이지
 - `archetypes/default.md` — 새 글 템플릿
-- `layouts/` — 템플릿 (`baseof`, `home`, `section`, `page`, `taxonomy`, `term`, `404`, `_partials/`)
+- `layouts/` — 템플릿 (`baseof`, `home`, `section`, `page`, `archive`, `taxonomy`, `term`, `404`, `_partials/`)
 - `assets/css/main.css` — 유일한 스타일시트 (다크 모드, Chroma 하이라이트 포함)
 - `i18n/` — UI 문구 (`ko.toml`, `en.toml`)
 - `hugo.toml` — 사이트 설정
+
+## 과목 분류
+
+글은 과목 폴더에 둔다. 폴더가 곧 분류이며, 헤더 메뉴와 홈 화면의 과목 목록은 폴더 구조에서 자동으로 만들어진다.
+글은 하위 과목이 있으면 하위 과목 폴더에, 없으면(정역학) 과목 폴더에 바로 둔다.
+
+| 과목 | 폴더 |
+|---|---|
+| 공학수학 (Engineering Mathematics) | `engineering-math/` |
+| └ 공학수학 I (Engineering Mathematics I) | `engineering-math/engineering-math-1/` |
+| └ 공학수학 II (Engineering Mathematics II) | `engineering-math/engineering-math-2/` |
+| 공학물리 (Engineering Physics) | `engineering-physics/` |
+| └ 공학물리 I (Engineering Physics I) | `engineering-physics/engineering-physics-1/` |
+| └ 공학물리 II (Engineering Physics II) | `engineering-physics/engineering-physics-2/` |
+| 정역학 (Statics) | `statics/` |
+| 4대역학 | `mechanics/` |
+| └ 열역학 (Thermodynamics) | `mechanics/thermodynamics/` |
+| └ 유체역학 (Mechanics of Fluids) | `mechanics/mechanics-of-fluids/` |
+| └ 재료역학 (Mechanics of Materials) | `mechanics/mechanics-of-materials/` |
+| └ 동역학 (Dynamics) | `mechanics/dynamics/` |
+
+- 과목 이름은 `한글 이름 (English Name)` 형식으로 쓰고(묶음 분류인 4대역학은 영문명 없이), 순번은 로마 숫자(I, II)로 쓴다.
+- 각 과목 폴더의 `_index.md` 가 과목 이름(`title`), 헤더·경로 표시용 짧은 이름(`linkTitle`), 소개(`description`), 순서(`weight`)를 정한다.
+- 최상위 과목을 추가·삭제하면 `hugo.toml` 의 `params.mainSections` 도 함께 고친다. 하위 과목은 폴더와 `_index.md` 만 만들면 된다.
 
 ## 글 작성 규칙
 
 ### 파일명
 
-- `content/posts/` 아래에 둔다.
+- 위 과목 폴더 아래에 둔다.
 - 영문 소문자와 숫자, 하이픈(`-`)만 쓴다. 공백, 밑줄, 한글, 대문자는 쓰지 않는다.
   - 좋음: `fourier-transform-definition.md`, `rc-circuit-step-response.md`
   - 나쁨: `Fourier_Transform.md`, `푸리에.md`, `fourier transform.md`
-- 파일명이 곧 URL(`/posts/<파일명>/`)이 되므로 게시 후에는 바꾸지 않는다.
-- 새 글은 `hugo new posts/<파일명>.md` 로 만든다.
+- 파일명과 폴더가 곧 URL(`/<과목 폴더>/<파일명>/`)이 되므로 게시 후에는 바꾸거나 옮기지 않는다.
+- 새 글은 `hugo new <과목 폴더>/<파일명>.md` 로 만든다. 예: `hugo new mechanics/thermodynamics/first-law.md`
 
 ### Front matter
 
-YAML 형식으로 다음 다섯 필드를 이 순서대로 쓴다.
+YAML 형식으로 다음 네 필드를 이 순서대로 쓴다.
 
 ```yaml
 ---
 title: "푸리에 변환의 정의"
 date: 2026-12-09T10:00:00+09:00
-categories: ["수학"]
 tags: ["푸리에 변환", "신호처리"]
 draft: false
 ---
@@ -39,7 +63,6 @@ draft: false
 
 - `title`: 한국어 제목, 큰따옴표로 감싼다. archetype 이 파일명으로 채운 영문 제목은 반드시 바꾼다.
 - `date`: ISO 8601, 한국 시간(`+09:00`)으로 쓴다.
-- `categories`: 정확히 1개. 기존 카테고리(`수학`, `프로그래밍`, `일반`)를 우선 사용하고, 새 카테고리는 꼭 필요할 때만 만든다. 카테고리는 헤더 메뉴에 자동으로 노출된다.
 - `tags`: 0~5개. 고유명사가 아닌 영문 태그는 소문자로 쓴다(`python`). 이미 있는 태그와 표기를 맞춘다.
 - `draft`: 작성 중이면 `true`, 게시할 때 `false`. `true` 인 글은 배포되지 않는다.
 
@@ -81,4 +104,4 @@ KaTeX(CDN + auto-render)로 렌더링하며, Goldmark passthrough 가 수식 구
 - 스타일은 `assets/css/main.css` 한 파일에서만 수정한다. 다크 모드 기본, 본문 폭 약 720px 를 유지한다.
 - UI 문구는 템플릿에 직접 쓰지 않고 `i18n/*.toml` 에 키로 추가한 뒤 `{{ T "키" }}` 로 쓴다.
 - `public/`, `resources/_gen/` 은 커밋하지 않는다(`.gitignore`).
-- 영어 추가 시: `hugo.toml` 의 `[languages.en]` 주석을 해제하고 `content.en/posts/` 에 글을 둔다.
+- 영어 추가 시: `hugo.toml` 의 `[languages.en]` 주석을 해제하고 `content.en/` 에 같은 과목 폴더 구조로 글을 둔다.

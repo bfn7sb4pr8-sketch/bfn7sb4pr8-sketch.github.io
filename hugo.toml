@@ -8,7 +8,7 @@ hasCJKLanguage = true
 timeZone = "Asia/Seoul"
 enableRobotsTXT = true
 summaryLength = 60
-# 카테고리/태그 이름을 입력한 그대로 표시한다 (python → Python 자동 변환 방지).
+# 태그 이름을 입력한 그대로 표시한다 (python → Python 자동 변환 방지).
 capitalizeListTitles = false
 
 [languages]
@@ -29,9 +29,13 @@ capitalizeListTitles = false
   #   [languages.en.params]
   #     description = "A blog of engineering notes"
 
+# 과목 분류는 content/ 아래 폴더(섹션) 구조로 한다. 태그만 taxonomy 로 쓴다.
 [taxonomies]
-  category = "categories"
   tag = "tags"
+
+[params]
+  # 헤더 메뉴와 홈 화면에 이 순서로 나오는 최상위 과목 폴더
+  mainSections = ["engineering-math", "engineering-physics", "statics", "mechanics"]
 
 [pagination]
   pagerSize = 20

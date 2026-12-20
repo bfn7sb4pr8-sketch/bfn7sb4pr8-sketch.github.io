@@ -1,11 +1,11 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="site-title" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
-    <nav class="site-nav" aria-label="{{ T "categories" }}">
-      {{ with site.GetPage "/posts" }}<a href="{{ .RelPermalink }}">{{ T "all_posts" }}</a>{{ end }}
-      {{ range site.Taxonomies.categories.Alphabetical }}
-        <a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a>
+    <nav class="site-nav" aria-label="{{ T "subjects" }}">
+      {{ range site.Params.mainSections }}
+        {{ with site.GetPage . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
       {{ end }}
+      {{ with site.GetPage "/archive" }}<a href="{{ .RelPermalink }}">{{ T "all_posts" }}</a>{{ end }}
     </nav>
   </div>
 </header>

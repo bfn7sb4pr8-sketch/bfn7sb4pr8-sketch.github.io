@@ -5,9 +5,7 @@
   <li>
     <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
     <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-    {{ with .GetTerms "categories" }}
-      <span class="post-cats">{{ range $i, $c := . }}{{ if $i }}, {{ end }}{{ $c.LinkTitle }}{{ end }}</span>
-    {{ end }}
+    {{ with .Parent }}{{ if not .IsHome }}<span class="post-cats">{{ .LinkTitle }}</span>{{ end }}{{ end }}
   </li>
   {{ end }}
 </ul>

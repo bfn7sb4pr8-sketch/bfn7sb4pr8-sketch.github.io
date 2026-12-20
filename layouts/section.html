@@ -1,6 +1,14 @@
 {{ define "main" }}
+{{ partial "breadcrumb.html" . }}
 <h1>{{ .Title }}</h1>
+{{ with .Description }}<p class="muted">{{ . }}</p>{{ end }}
 {{ with .Content }}<div class="content">{{ . }}</div>{{ end }}
+
+{{ with .Sections }}
+  {{ partial "subject-tree.html" . }}
+  <h2>{{ T "recent_posts" }}</h2>
+{{ end }}
+
 {{ $paginator := .Paginate .RegularPagesRecursive }}
 {{ partial "post-list.html" $paginator.Pages }}
 {{ partial "pagination.html" $paginator }}

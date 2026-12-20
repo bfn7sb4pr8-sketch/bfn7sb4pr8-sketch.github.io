@@ -1,0 +1,8 @@
+{{/* 홈을 뺀 상위 과목 경로: 공학수학 › 공학수학 II */}}
+{{ $crumbs := slice }}
+{{ range .Ancestors.Reverse }}{{ if not .IsHome }}{{ $crumbs = $crumbs | append . }}{{ end }}{{ end }}
+{{ with $crumbs }}
+<nav class="breadcrumb">
+  {{ range $i, $p := . }}{{ if $i }}<span class="sep">›</span>{{ end }}<a href="{{ $p.RelPermalink }}">{{ $p.LinkTitle }}</a>{{ end }}
+</nav>
+{{ end }}
